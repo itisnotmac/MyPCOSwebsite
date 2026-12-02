@@ -84,6 +84,39 @@
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Type record (final): Playfair Display for every heading, Plus Jakarta Sans
+   for all body, UI and form text. Pages use these classes instead of one-off
+   sizes so headings stay identical across the site.
+   --------------------------------------------------------------------------- */
+@layer components {
+  .type-page {
+    font-family: var(--font-display);
+    @apply text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl;
+  }
+  .type-app-title {
+    font-family: var(--font-display);
+    @apply text-2xl font-semibold tracking-tight sm:text-3xl;
+  }
+  .type-section {
+    font-family: var(--font-display);
+    @apply text-xl font-semibold tracking-tight sm:text-2xl;
+  }
+  .type-card {
+    font-family: var(--font-display);
+    @apply text-lg font-semibold tracking-tight;
+  }
+  .type-lede {
+    @apply text-base leading-relaxed sm:text-lg;
+  }
+  .type-body {
+    @apply text-[15px] leading-relaxed sm:text-base;
+  }
+  .type-meta {
+    @apply text-xs leading-relaxed;
+  }
+}
+
 @layer utilities {
   .font-display {
     font-family: var(--font-display);

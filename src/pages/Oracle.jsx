@@ -35,7 +35,7 @@ export default function Oracle() {
       />
       <div className="mb-4 flex items-center gap-2">
         <Sparkles className="h-5 w-5 text-primary" />
-        <h1 className="font-display text-2xl font-semibold tracking-tight">The PCOS Oracle</h1>
+        <h1 className="type-app-title">The PCOS Oracle</h1>
       </div>
       {voiceMode ? (
         <VoiceChat onExit={() => setVoiceMode(false)} />

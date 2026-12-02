@@ -17,7 +17,7 @@ export default function Community() {
         description="Connect with women navigating PCOS in a moderated community — live chat, ask questions, share experiences, and support each other."
       />
       <div className="mb-5">
-        <h1 className="font-display text-2xl font-semibold tracking-tight">Community</h1>
+        <h1 className="type-app-title">Community</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           A supportive space for women with PCOS — chat live, ask questions, and support each other.
         </p>

@@ -1,6 +1,10 @@
 import { Link } from "react-router-dom";
 import Seo from "@/components/Seo";
+import PageHero from "@/components/PageHero";
 import { BRAND_NAME } from "@/lib/constants";
+
+const HERO_IMAGE =
+  "https://media.base44.com/images/public/6ac9b5b9a688a88ef9e625e2/2373bf0afc4c9acbb9c266f5c54c09a4_Screenshot_20261202-125102.png";
 
 const SECTIONS = [
   {
@@ -31,31 +35,37 @@ const SECTIONS = [
 
 export default function Terms() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6">
+    <div>
       <Seo
         title={`Terms of Use | ${BRAND_NAME}`}
         description="The terms that apply when you use MyPCOS, including our educational-only disclaimer, community rules, and reporting process."
       />
-      <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-        Terms of <span className="text-primary">use</span>
-      </h1>
-      <p className="mt-4 leading-relaxed text-muted-foreground">
-        These terms apply whenever you use {BRAND_NAME}. By browsing the site or creating an
-        account, you agree to them.
-      </p>
 
-      <div className="mt-8 space-y-5">
-        {SECTIONS.map((section) => (
-          <section key={section.title} className="rounded-3xl border border-border bg-card p-6 sm:p-7">
-            <h2 className="font-display text-lg font-semibold">{section.title}</h2>
-            <p className="mt-2 leading-relaxed text-muted-foreground">{section.body}</p>
-          </section>
-        ))}
+      <PageHero
+        eyebrow="Legal"
+        title="Terms of use"
+        description={`These terms apply whenever you use ${BRAND_NAME}. By browsing the site or creating an account, you agree to them.`}
+        image={HERO_IMAGE}
+      />
+
+      <div className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+        <div className="grid gap-4 sm:grid-cols-2">
+          {SECTIONS.map((section) => (
+            <section key={section.title} className="rounded-3xl border border-border bg-card p-6">
+              <h2 className="type-card">{section.title}</h2>
+              <p className="type-body mt-2 text-muted-foreground">{section.body}</p>
+            </section>
+          ))}
+        </div>
+
+        <p className="type-body mt-8 text-muted-foreground">
+          Questions about these terms?{" "}
+          <Link to="/contact" className="font-medium text-primary hover:underline">
+            Contact us
+          </Link>
+          .
+        </p>
       </div>
-
-      <p className="mt-8 text-sm text-muted-foreground">
-        Questions about these terms? <Link to="/contact" className="font-medium text-primary hover:underline">Contact us</Link>.
-      </p>
     </div>
   );
 }

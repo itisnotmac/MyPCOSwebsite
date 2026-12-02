@@ -53,7 +53,7 @@ export default function OracleHistory() {
       <Seo title="Chat History - MyPCOS" description="View your full conversation history with Dr. Tinc Anne." />
       <div className="mb-6 flex items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-semibold">Chat History</h1>
+          <h1 className="type-app-title">Chat History</h1>
           <p className="text-sm text-muted-foreground">Your full conversation with Dr. Tinc Anne</p>
         </div>
         <Button variant="outline" size="sm" asChild>

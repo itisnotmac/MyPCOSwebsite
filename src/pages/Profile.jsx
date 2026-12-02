@@ -133,7 +133,7 @@ export default function Profile() {
         title="My Profile | MyPCOS"
         description="Edit your MyPCOS profile — display name, bio, photo, PCOS interests, and badges."
       />
-      <h1 className="font-display text-2xl font-semibold tracking-tight">My profile</h1>
+      <h1 className="type-app-title">My profile</h1>
       <UserBadge
         loginStreak={profile?.login_streak}
         answerCount={profile?.answer_count}

@@ -51,7 +51,7 @@ export default function MemberHome() {
           </div>
           <div className="text-center sm:text-left">
             <p className="text-sm font-medium text-primary">Welcome back</p>
-            <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight">
+            <h1 className="type-app-title mt-1">
               Hi, {firstName}
             </h1>
             <p className="mt-2 max-w-md text-muted-foreground">
@@ -70,7 +70,7 @@ export default function MemberHome() {
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
                 <c.icon className="h-6 w-6" />
               </div>
-              <h3 className="mt-4 font-display text-lg font-semibold">{c.title}</h3>
+              <h3 className="type-card mt-4">{c.title}</h3>
               <p className="mt-1.5 flex-1 text-sm leading-relaxed text-muted-foreground">{c.desc}</p>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
                 {c.cta} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
@@ -87,7 +87,7 @@ export default function MemberHome() {
             <Image src={MASCOT_URL} alt="Dr. Tinc Anne" className="h-full w-full object-cover" />
           </div>
           <div className="text-center sm:text-left">
-            <h2 className="font-display text-xl font-semibold">A word from Dr. Tinc Anne</h2>
+            <h2 className="type-section">A word from Dr. Tinc Anne</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               "Remember, every question is a good question. Whether you're navigating a new
               diagnosis or just need someone to talk to, I'm here. Come chat with me anytime."

@@ -105,7 +105,7 @@ export default function QuestionDetail() {
   if (!question) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-20 text-center">
-        <p className="font-display text-xl font-semibold">Question not found</p>
+        <p className="type-section">Question not found</p>
         <Button variant="outline" className="mt-4" onClick={() => navigate("/community")}>
           Back to community
         </Button>
@@ -144,7 +144,7 @@ export default function QuestionDetail() {
           </div>
           <ReportButton entityType="question" entityId={question.id} />
         </div>
-        <h1 className="mt-4 font-display text-2xl font-semibold leading-snug">{question.title}</h1>
+        <h1 className="type-app-title mt-4 leading-snug">{question.title}</h1>
         <p className="mt-3 whitespace-pre-wrap leading-relaxed text-foreground/90">{question.body}</p>
         {question.tags?.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-1.5">
@@ -157,7 +157,7 @@ export default function QuestionDetail() {
 
       {/* Answers */}
       <div className="mt-8">
-        <h2 className="flex items-center gap-2 font-display text-lg font-semibold">
+        <h2 className="type-card flex items-center gap-2">
           <MessageCircle className="h-4 w-4 text-primary" />
           {answers.length} {answers.length === 1 ? "answer" : "answers"}
         </h2>

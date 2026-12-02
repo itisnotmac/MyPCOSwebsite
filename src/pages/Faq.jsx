@@ -1,4 +1,3 @@
-import { HelpCircle } from "lucide-react";
 import {
   Accordion,
   AccordionItem,
@@ -6,7 +5,12 @@ import {
   AccordionContent,
 } from "@/components/ui/accordion";
 import DisclaimerBanner from "@/components/DisclaimerBanner";
+import PageHero from "@/components/PageHero";
+import CtaBand from "@/components/CtaBand";
 import Seo from "@/components/Seo";
+
+const HERO_IMAGE =
+  "https://media.base44.com/images/public/6ac9b5b9a688a88ef9e625e2/246b7adc8c1d9fa3d2283f56809ff351_818315450_1796021946031573.jpg";
 
 const FAQS = [
   {
@@ -33,24 +37,20 @@ const FAQS = [
 
 export default function Faq() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6">
+    <div>
       <Seo
         title="PCOS FAQ - Common Questions About Symptoms, Diet & Fertility | MyPCOS"
         description="Answers to the most common PCOS questions: diagnosis, nutrition, fertility, hair loss, insulin resistance, and more."
       />
-      <div className="text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-          <HelpCircle className="h-6 w-6" />
-        </div>
-        <h1 className="mt-5 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-          Frequently asked questions
-        </h1>
-        <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
-          Everything you might want to know about PCOS and the PCOS Oracle.
-        </p>
-      </div>
 
-      <div className="mt-10">
+      <PageHero
+        eyebrow="Questions"
+        title="Frequently asked questions"
+        description="Everything you might want to know about PCOS and the PCOS Oracle."
+        image={HERO_IMAGE}
+      />
+
+      <div className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
         <Accordion type="single" collapsible className="w-full">
           {FAQS.map((f, i) => (
             <AccordionItem
@@ -61,17 +61,19 @@ export default function Faq() {
               <AccordionTrigger className="text-left text-base font-semibold hover:no-underline">
                 {f.q}
               </AccordionTrigger>
-              <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
+              <AccordionContent className="type-body text-muted-foreground">
                 {f.a}
               </AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
+
+        <div className="mt-10">
+          <DisclaimerBanner />
+        </div>
       </div>
 
-      <div className="mt-10">
-        <DisclaimerBanner />
-      </div>
+      <CtaBand />
     </div>
   );
 }

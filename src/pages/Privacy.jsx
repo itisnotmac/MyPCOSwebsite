@@ -1,6 +1,10 @@
 import { Link } from "react-router-dom";
 import Seo from "@/components/Seo";
+import PageHero from "@/components/PageHero";
 import { BRAND_NAME } from "@/lib/constants";
+
+const HERO_IMAGE =
+  "https://media.base44.com/images/public/6ac9b5b9a688a88ef9e625e2/51db0abad6d4481c2cc2cd8e292501c4_504057365_1796018974565193.jpg";
 
 const SECTIONS = [
   {
@@ -31,30 +35,37 @@ const SECTIONS = [
 
 export default function Privacy() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6">
+    <div>
       <Seo
         title={`Privacy Policy | ${BRAND_NAME}`}
         description="How MyPCOS handles your account details, community posts, private messages, and Oracle conversations."
       />
-      <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-        Privacy <span className="text-primary">policy</span>
-      </h1>
-      <p className="mt-4 leading-relaxed text-muted-foreground">
-        This page explains what {BRAND_NAME} collects, why, and the choices you have.
-      </p>
 
-      <div className="mt-8 space-y-5">
-        {SECTIONS.map((section) => (
-          <section key={section.title} className="rounded-3xl border border-border bg-card p-6 sm:p-7">
-            <h2 className="font-display text-lg font-semibold">{section.title}</h2>
-            <p className="mt-2 leading-relaxed text-muted-foreground">{section.body}</p>
-          </section>
-        ))}
+      <PageHero
+        eyebrow="Legal"
+        title="Privacy policy"
+        description={`This page explains what ${BRAND_NAME} collects, why, and the choices you have.`}
+        image={HERO_IMAGE}
+      />
+
+      <div className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+        <div className="grid gap-4 sm:grid-cols-2">
+          {SECTIONS.map((section) => (
+            <section key={section.title} className="rounded-3xl border border-border bg-card p-6">
+              <h2 className="type-card">{section.title}</h2>
+              <p className="type-body mt-2 text-muted-foreground">{section.body}</p>
+            </section>
+          ))}
+        </div>
+
+        <p className="type-body mt-8 text-muted-foreground">
+          Want your data removed or have a privacy question?{" "}
+          <Link to="/contact" className="font-medium text-primary hover:underline">
+            Contact us
+          </Link>
+          .
+        </p>
       </div>
-
-      <p className="mt-8 text-sm text-muted-foreground">
-        Want your data removed or have a privacy question? <Link to="/contact" className="font-medium text-primary hover:underline">Contact us</Link>.
-      </p>
     </div>
   );
 }

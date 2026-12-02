@@ -61,7 +61,7 @@ export default function MemberProfile() {
         <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
           <UserAvatar name={name} src={profile?.avatar_url} isAdmin={!!profile?.is_admin} className="h-20 w-20 text-2xl" />
           <div className="min-w-0 flex-1">
-            <h1 className="font-display text-2xl font-semibold tracking-tight">{name}</h1>
+            <h1 className="type-app-title">{name}</h1>
             <UserBadge
               loginStreak={profile?.login_streak}
               answerCount={profile?.answer_count}
@@ -102,7 +102,7 @@ export default function MemberProfile() {
       {/* Activity */}
       <div className="mt-8 grid gap-5 md:grid-cols-2">
         <div className="rounded-3xl border border-border bg-card p-6">
-          <h2 className="flex items-center gap-2 font-display text-lg font-semibold">
+          <h2 className="type-card flex items-center gap-2">
             <MessageCircle className="h-4 w-4 text-primary" /> Questions
           </h2>
           <div className="mt-3 space-y-2">
@@ -126,7 +126,7 @@ export default function MemberProfile() {
         </div>
 
         <div className="rounded-3xl border border-border bg-card p-6">
-          <h2 className="font-display text-lg font-semibold">Answers</h2>
+          <h2 className="type-card">Answers</h2>
           <div className="mt-3 space-y-2">
             {answers.length === 0 ? (
               <p className="text-sm text-muted-foreground">No answers yet.</p>
