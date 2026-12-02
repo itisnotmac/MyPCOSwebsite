@@ -26,7 +26,8 @@ export default function LandingNav() {
                 end={link.end}
                 className={({ isActive }) =>
                   cn(
-                    "flex-1 text-center text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors sm:text-xs",
+                    "flex-1 whitespace-nowrap text-center text-[9px] font-semibold uppercase tracking-[0.06em] transition-colors sm:text-xs sm:tracking-[0.14em]",
+                    link.hideOnMobile && "hidden sm:block",
                     isActive ? "text-white" : "text-white/65 hover:text-white"
                   )
                 }

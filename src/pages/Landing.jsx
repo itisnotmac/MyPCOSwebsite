@@ -11,13 +11,15 @@ export default function Landing() {
   if (authChecked && isAuthenticated) return <MemberHome />;
 
   return (
-    <div className="relative h-[100dvh] w-full overflow-hidden bg-foreground">
+    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-foreground">
       <Seo
         title="MyPCOS - PCOS Symptoms, Diet & Fertility Support | Ask Dr. Tinc Anne"
         description="Get clear, trustworthy answers about PCOS from Dr. Tinc Anne - an AI expert devoted entirely to Polycystic Ovary Syndrome. Free to join."
       />
-      <LandingSlideshow />
       <LandingNav />
+      <div className="relative min-h-0 flex-1">
+        <LandingSlideshow />
+      </div>
       <LandingFooter />
     </div>
   );

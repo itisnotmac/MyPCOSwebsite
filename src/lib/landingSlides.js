@@ -56,12 +56,12 @@ export const LANDING_SLIDES = [
 ];
 
 export const LANDING_LINKS = [
-  { to: "/", label: "Home", end: true },
+  { to: "/", label: "Home", end: true, hideOnMobile: true },
   { to: "/oracle", label: "Oracle" },
   { to: "/community", label: "Community" },
   { to: "/faq", label: "FAQ" },
   { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
+  { to: "/contact", label: "Contact", hideOnMobile: true },
 ];
 
 export const LANDING_FOOTER_LINKS = [
