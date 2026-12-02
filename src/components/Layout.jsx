@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
   Menu,
   Sparkles,
@@ -86,6 +86,9 @@ export default function Layout() {
   const { data: profile } = useMyProfile();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+  // The landing page carries its own full-screen chrome (thin link line + footer).
+  const isLanding = location.pathname === "/" && !isAuthenticated;
   useLoginStreak();
 
   const handleLogout = () => {
@@ -97,6 +100,7 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
+      {!isLanding && (
       <div className="sticky top-0 z-40">
         {isAuthenticated && <TopBar profile={profile} user={user} />}
       <header className="border-b border-border/70 bg-background/80 backdrop-blur-md">
@@ -185,11 +189,13 @@ export default function Layout() {
         </div>
       </header>
       </div>
+      )}
 
       <main className="flex-1">
         <Outlet />
       </main>
 
+      {!isLanding && (
       <footer className="border-t border-border/70 bg-secondary/40">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-3 px-4 py-8 text-center sm:px-6">
           <div className="flex items-center gap-2">
@@ -216,6 +222,7 @@ export default function Layout() {
           <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} {BRAND_NAME}. Made with care.</p>
         </div>
       </footer>
+      )}
 
       {isAuthenticated && <OnboardingTour />}
     </div>
