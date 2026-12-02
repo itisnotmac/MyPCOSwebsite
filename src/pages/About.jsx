@@ -14,7 +14,7 @@ const OFFERINGS = [
     desc: "A searchable Q&A forum for the questions you'd rather not sit with alone, plus a live chat room to talk things through in real time.",
   },
   {
-    title: "Friends and private messages",
+    title: "Friends and a private inbox",
     desc: "Find women on a similar path, send a friend request, and keep the conversation going one-on-one.",
   },
   {
@@ -46,7 +46,7 @@ export default function About() {
     <div className="mx-auto w-full max-w-4xl px-4 py-12 sm:px-6">
       <Seo
         title="About MyPCOS - PCOS Answers, Community & Support"
-        description="What MyPCOS offers: Dr. Tinc Anne, an AI expert devoted to PCOS, a moderated community with Q&A and live chat, friendships, and private messages."
+        description="What MyPCOS offers: Dr. Tinc Anne, an AI expert devoted to PCOS, a moderated community with Q&A and live chat, friendships, and a private inbox."
       />
       {/* Intro */}
       <section className="grid items-center gap-8 md:grid-cols-[1fr_auto]">

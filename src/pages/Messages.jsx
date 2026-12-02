@@ -140,10 +140,10 @@ export default function Messages() {
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6">
       <Seo
-        title="Private Messages - Connect with PCOS Peers | MyPCOS"
+        title="Inbox - Connect with PCOS Peers | MyPCOS"
         description="Send private messages to friends in the MyPCOS community and support each other through life with PCOS."
       />
-      <h1 className="mb-4 font-display text-2xl font-semibold tracking-tight">Messages</h1>
+      <h1 className="mb-4 font-display text-2xl font-semibold tracking-tight">Inbox</h1>
 
       {friends.length === 0 ? (
         <div className="rounded-3xl border border-dashed border-border bg-card py-16 text-center">

@@ -43,7 +43,7 @@ const steps = [
     iconBg: "bg-blue-100 text-blue-600",
     title: "Connect with others",
     description:
-      "Send friend requests and private messages to build your support network. Tap 'Messages' in the nav to check your conversations.",
+      "Send friend requests and private messages to build your support network. Tap 'Inbox' in the nav to check your conversations.",
     position: "items-center justify-center sm:items-end sm:justify-end sm:pb-24 sm:pr-8",
     buttonLabel: "Next",
   },

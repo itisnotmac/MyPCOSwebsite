@@ -57,7 +57,7 @@ const publicLinks = [
 const memberLinks = [
   { to: "/oracle", label: "Oracle", icon: Sparkles },
   { to: "/community", label: "Community", icon: Users },
-  { to: "/messages", label: "Messages", icon: MessageSquare },
+  { to: "/messages", label: "Inbox", icon: MessageSquare },
 ];
 
 function NavItem({ to, label, end, onClick }) {

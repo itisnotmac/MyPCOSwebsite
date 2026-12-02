@@ -26,9 +26,9 @@ const CARDS = [
   {
     to: "/messages",
     icon: MessageSquare,
-    title: "Messages",
+    title: "Inbox",
     desc: "Your private conversations with friends you've made in the community.",
-    cta: "Open messages",
+    cta: "Open inbox",
   },
 ];
 
@@ -41,7 +41,7 @@ export default function MemberHome() {
     <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6">
       <Seo
         title="My Home - PCOS Dashboard | MyPCOS"
-        description="Your personal PCOS hub — chat with Dr. Tinc Anne, join the community, and check your messages."
+        description="Your personal PCOS hub — chat with Dr. Tinc Anne, join the community, and check your inbox."
       />
       {/* Welcome hero */}
       <section className="relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-accent/40 via-card to-card p-6 sm:p-10">
