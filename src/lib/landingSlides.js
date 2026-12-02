@@ -59,7 +59,7 @@ export const LANDING_LINKS = [
   { to: "/", label: "Home", end: true },
   { to: "/oracle", label: "Oracle" },
   { to: "/community", label: "Community" },
-  { to: "/contact", label: "Contact" },
+  { to: "/messages", label: "Inbox" },
 ];
 
 export const LANDING_FOOTER_LINKS = [
