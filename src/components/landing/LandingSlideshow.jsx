@@ -41,7 +41,7 @@ export default function LandingSlideshow() {
             {slide.image ? (
               <Image
                 src={slide.image}
-                alt={slide.eyebrow}
+                alt="Women in the MyPCOS community"
                 className="h-full w-full object-cover"
                 fittingType="fill"
               />
