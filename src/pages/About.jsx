@@ -1,6 +1,5 @@
 import { HeartPulse, Sparkles, Shield, Users } from "lucide-react";
 import { Image } from "@/components/ui/image";
-import { SITE_LOGO_URL } from "@/lib/constants";
 import DisclaimerBanner from "@/components/DisclaimerBanner";
 import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
@@ -8,6 +7,10 @@ import Seo from "@/components/Seo";
 
 const HERO_IMAGE =
   "https://media.base44.com/images/public/6ac9b5b9a688a88ef9e625e2/4927df820dbb30b5af8ff525a7c833c6_875534177_1796016857220423.jpg";
+const COMMUNITY_IMAGE =
+  "https://media.base44.com/images/public/6ac9b5b9a688a88ef9e625e2/546c8e403a7c75301b5a69846a9ee084_162915549_1796017229580330.jpg";
+const ORACLE_IMAGE =
+  "https://media.base44.com/images/public/6ac9b5b9a688a88ef9e625e2/14e977832fbf1dd0a3dee5055a6c9138_Screenshot_20261202-125025.png";
 
 const OFFERINGS = [
   {
@@ -76,12 +79,12 @@ export default function About() {
               love, you're welcome here.
             </p>
           </div>
-          <div className="mx-auto w-40 shrink-0 overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-md md:w-48">
+          <div className="mx-auto w-56 shrink-0 overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-md md:w-64">
             <Image
-              src={SITE_LOGO_URL}
-              alt="MyPCOS logo"
-              className="aspect-square w-full object-cover"
-              fittingType="fit"
+              src={COMMUNITY_IMAGE}
+              alt="Women supporting each other through their PCOS journeys"
+              className="aspect-[4/5] w-full object-cover"
+              fittingType="fill"
             />
           </div>
         </section>
@@ -100,23 +103,35 @@ export default function About() {
         </section>
 
         {/* Dr. Tinc Anne */}
-        <section className="mt-12 rounded-3xl border border-border bg-card p-7 sm:p-9">
-          <div className="flex items-center gap-2">
-            <HeartPulse className="h-5 w-5 text-primary" />
-            <h2 className="type-section">Meet Dr. Tinc Anne</h2>
+        <section className="mt-12 overflow-hidden rounded-3xl border border-border bg-card">
+          <div className="grid md:grid-cols-[1.1fr_0.9fr]">
+            <div className="p-7 sm:p-9">
+              <div className="flex items-center gap-2">
+                <HeartPulse className="h-5 w-5 text-primary" />
+                <h2 className="type-section">Meet Dr. Tinc Anne</h2>
+              </div>
+              <p className="type-body mt-4 text-muted-foreground">
+                Dr. Tinc Anne is the heart of MyPCOS — an anthropomorphic tin-can doctor with a warm,
+                doctorly voice and a passion for all things PCOS. Ask her anything about symptoms,
+                nutrition, fertility, mental health, and life with PCOS, and she'll answer with clarity
+                and care. Ask her about something else, and she'll gently bring you back to PCOS —
+                that's her one focus.
+              </p>
+              <p className="type-body mt-4 text-muted-foreground">
+                She's an educational companion, not a licensed physician. Whenever a question touches on
+                diagnosis or treatment, she'll remind you to lean on a real clinician — because the best
+                guidance pairs good information with real medical care.
+              </p>
+            </div>
+            <div className="relative min-h-[260px]">
+              <Image
+                src={ORACLE_IMAGE}
+                alt="A conversation with Dr. Tinc Anne"
+                fittingType="fill"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </div>
           </div>
-          <p className="type-body mt-4 text-muted-foreground">
-            Dr. Tinc Anne is the heart of MyPCOS — an anthropomorphic tin-can doctor with a warm,
-            doctorly voice and a passion for all things PCOS. Ask her anything about symptoms,
-            nutrition, fertility, mental health, and life with PCOS, and she'll answer with clarity
-            and care. Ask her about something else, and she'll gently bring you back to PCOS —
-            that's her one focus.
-          </p>
-          <p className="type-body mt-4 text-muted-foreground">
-            She's an educational companion, not a licensed physician. Whenever a question touches on
-            diagnosis or treatment, she'll remind you to lean on a real clinician — because the best
-            guidance pairs good information with real medical care.
-          </p>
         </section>
 
         {/* Values */}
