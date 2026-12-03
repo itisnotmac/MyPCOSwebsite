@@ -188,6 +188,7 @@ export default function Layout() {
           </div>
         </div>
       </header>
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-ribbon/45 to-transparent" />
       </div>
       )}
 
@@ -196,30 +197,31 @@ export default function Layout() {
       </main>
 
       {!isLanding && (
-      <footer className="border-t border-border/70 bg-secondary/40">
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-3 px-4 py-8 text-center sm:px-6">
+      <footer className="bg-band text-band-foreground">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-3 px-4 py-10 text-center sm:px-6">
           <div className="flex items-center gap-2">
             <LogoMark size={28} />
-            <span className="font-display text-lg font-semibold">My<span className="text-primary">PCOS</span></span>
+            <span className="font-display text-lg font-semibold text-white">MyPCOS</span>
           </div>
-          <p className="max-w-md text-sm text-muted-foreground">
+          <p className="max-w-md text-sm text-white/65">
             A warm, community-driven resource for women with PCOS. Educational support only —
             not a substitute for professional medical care.
           </p>
-          <div className="flex items-center gap-4 text-sm text-muted-foreground">
-            <Link to="/faq" className="hover:text-primary"><HelpCircle className="mr-1 inline h-3.5 w-3.5" />FAQ</Link>
-            <Link to="/about" className="hover:text-primary"><Info className="mr-1 inline h-3.5 w-3.5" />About</Link>
-            <Link to="/contact" className="hover:text-primary"><Mail className="mr-1 inline h-3.5 w-3.5" />Contact</Link>
+          <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-white/70">
+            <Link to="/faq" className="hover:text-white"><HelpCircle className="mr-1 inline h-3.5 w-3.5" />FAQ</Link>
+            <Link to="/about" className="hover:text-white"><Info className="mr-1 inline h-3.5 w-3.5" />About</Link>
+            <Link to="/contact" className="hover:text-white"><Mail className="mr-1 inline h-3.5 w-3.5" />Contact</Link>
             {isAuthenticated && (
               <button
                 onClick={() => window.dispatchEvent(new CustomEvent("replay-onboarding"))}
-                className="hover:text-primary"
+                className="hover:text-white"
               >
                 <Sparkles className="mr-1 inline h-3.5 w-3.5" />Replay tour
               </button>
             )}
           </div>
-          <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} {BRAND_NAME}. Made with care.</p>
+          <div aria-hidden="true" className="mt-1 h-1 w-12 rounded-full bg-ribbon" />
+          <p className="text-xs text-white/45">© {new Date().getFullYear()} {BRAND_NAME}. Made with care.</p>
         </div>
       </footer>
       )}

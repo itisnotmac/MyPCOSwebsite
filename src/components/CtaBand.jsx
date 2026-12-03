@@ -9,13 +9,13 @@ export default function CtaBand({
   description = "Ask Dr. Tinc Anne anything about PCOS. She's free, private, and awake at any hour.",
 }) {
   return (
-    <section className="relative overflow-hidden bg-foreground px-4 py-14 text-center text-white sm:px-6 sm:py-16">
+    <section className="relative overflow-hidden bg-band px-4 py-14 text-center text-white sm:px-6 sm:py-16">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,hsl(var(--primary)/0.45),transparent_60%)]"
       />
       <div className="relative mx-auto max-w-2xl">
-        <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 text-white">
+        <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-ribbon/20 text-ribbon">
           <Sparkles className="h-5 w-5" />
         </div>
         <h2 className="type-section mt-5 text-white">{title}</h2>
@@ -23,7 +23,7 @@ export default function CtaBand({
         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
             to="/oracle"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:bg-white/90 sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-foreground transition hover:bg-white/90 sm:w-auto"
           >
             Ask Dr. Tinc Anne <ArrowRight className="h-4 w-4" />
           </Link>

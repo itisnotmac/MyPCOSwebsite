@@ -4,24 +4,29 @@
 
 @layer base {
   :root {
-    --background: 174 35% 93%;
-    --foreground: 22 18% 16%;
+    /* Warm off-white page, deep navy ink and bands, royal blue actions,
+       teal kept as a small PCOS-ribbon accent. */
+    --background: 38 38% 97%;
+    --foreground: 216 30% 15%;
     --card: 0 0% 100%;
-    --card-foreground: 22 18% 16%;
+    --card-foreground: 216 30% 15%;
     --popover: 0 0% 100%;
-    --popover-foreground: 22 18% 16%;
+    --popover-foreground: 216 30% 15%;
     --primary: 215 100% 34%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 36 40% 93%;
-    --secondary-foreground: 22 18% 22%;
-    --muted: 36 33% 94%;
-    --muted-foreground: 25 10% 44%;
-    --accent: 18 70% 93%;
-    --accent-foreground: 20 35% 28%;
+    --secondary: 36 32% 93%;
+    --secondary-foreground: 216 26% 20%;
+    --muted: 36 26% 94%;
+    --muted-foreground: 215 12% 43%;
+    --accent: 174 42% 93%;
+    --accent-foreground: 183 55% 22%;
+    --ribbon: 174 58% 38%;
+    --band: 216 30% 15%;
+    --band-foreground: 38 40% 96%;
     --destructive: 4 70% 52%;
     --destructive-foreground: 0 0% 100%;
-    --border: 36 28% 88%;
-    --input: 36 28% 88%;
+    --border: 36 22% 88%;
+    --input: 36 22% 88%;
     --ring: 215 100% 34%;
     --chart-1: 215 100% 34%;
     --chart-2: 18 70% 60%;
@@ -33,44 +38,47 @@
     --font-body: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
     --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-    --sidebar-background: 36 45% 96%;
-    --sidebar-foreground: 22 18% 22%;
+    --sidebar-background: 38 34% 96%;
+    --sidebar-foreground: 216 26% 20%;
     --sidebar-primary: 215 100% 34%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 18 70% 93%;
-    --sidebar-accent-foreground: 20 35% 28%;
-    --sidebar-border: 36 28% 88%;
+    --sidebar-accent: 174 42% 93%;
+    --sidebar-accent-foreground: 183 55% 22%;
+    --sidebar-border: 36 22% 88%;
     --sidebar-ring: 215 100% 34%;
   }
 
   .dark {
-    --background: 185 22% 10%;
-    --foreground: 36 40% 92%;
-    --card: 220 20% 13%;
-    --card-foreground: 36 40% 92%;
-    --popover: 220 20% 13%;
-    --popover-foreground: 36 40% 92%;
-    --primary: 215 100% 52%;
+    --background: 216 30% 10%;
+    --foreground: 38 30% 94%;
+    --card: 216 26% 14%;
+    --card-foreground: 38 30% 94%;
+    --popover: 216 26% 14%;
+    --popover-foreground: 38 30% 94%;
+    --primary: 215 100% 58%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 220 14% 20%;
-    --secondary-foreground: 36 40% 92%;
-    --muted: 220 14% 18%;
-    --muted-foreground: 36 20% 65%;
-    --accent: 18 50% 24%;
-    --accent-foreground: 18 70% 92%;
+    --secondary: 216 20% 18%;
+    --secondary-foreground: 38 30% 92%;
+    --muted: 216 18% 18%;
+    --muted-foreground: 216 12% 68%;
+    --accent: 180 28% 20%;
+    --accent-foreground: 174 45% 88%;
+    --ribbon: 174 55% 55%;
+    --band: 216 32% 13%;
+    --band-foreground: 38 40% 96%;
     --destructive: 4 70% 55%;
     --destructive-foreground: 0 0% 100%;
-    --border: 220 14% 22%;
-    --input: 220 14% 22%;
-    --ring: 215 100% 52%;
-    --sidebar-background: 220 20% 12%;
-    --sidebar-foreground: 36 40% 92%;
-    --sidebar-primary: 215 100% 52%;
+    --border: 216 16% 22%;
+    --input: 216 16% 22%;
+    --ring: 215 100% 58%;
+    --sidebar-background: 216 28% 12%;
+    --sidebar-foreground: 38 30% 92%;
+    --sidebar-primary: 215 100% 58%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 14% 20%;
-    --sidebar-accent-foreground: 36 40% 92%;
-    --sidebar-border: 220 14% 22%;
-    --sidebar-ring: 215 100% 52%;
+    --sidebar-accent: 216 18% 20%;
+    --sidebar-accent-foreground: 38 30% 92%;
+    --sidebar-border: 216 16% 22%;
+    --sidebar-ring: 215 100% 58%;
   }
 }
 

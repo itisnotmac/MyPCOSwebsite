@@ -37,6 +37,11 @@ module.exports = {
   				DEFAULT: 'hsl(var(--accent))',
   				foreground: 'hsl(var(--accent-foreground))'
   			},
+  			ribbon: 'hsl(var(--ribbon))',
+  			band: {
+  				DEFAULT: 'hsl(var(--band))',
+  				foreground: 'hsl(var(--band-foreground))'
+  			},
   			destructive: {
   				DEFAULT: 'hsl(var(--destructive))',
   				foreground: 'hsl(var(--destructive-foreground))'
