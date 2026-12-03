@@ -2,6 +2,7 @@ import { Users, MessageSquare, Shield } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { useAuth } from "@/lib/AuthContext";
 import Seo from "@/components/Seo";
+import AppPageHeader from "@/components/AppPageHeader";
 import LiveChat from "@/components/community/LiveChat";
 import QAList from "@/components/community/QAList";
 import ModerationPanel from "@/components/community/ModerationPanel";
@@ -16,12 +17,11 @@ export default function Community() {
         title="PCOS Community - Live Chat, Q&A & Peer Support | MyPCOS"
         description="Connect with women navigating PCOS in a moderated community — live chat, ask questions, share experiences, and support each other."
       />
-      <div className="mb-5">
-        <h1 className="type-app-title">Community</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          A supportive space for women with PCOS — chat live, ask questions, and support each other.
-        </p>
-      </div>
+      <AppPageHeader
+        icon={Users}
+        title="Community"
+        description="A supportive space for women with PCOS — chat live, ask questions, and support each other."
+      />
 
       <Tabs defaultValue="chat">
         <TabsList className={isAdmin ? "grid w-full max-w-lg grid-cols-3" : "grid w-full max-w-md grid-cols-2"}>

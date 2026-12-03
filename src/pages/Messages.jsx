@@ -7,6 +7,7 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import UserAvatar from "@/components/UserAvatar";
 import Seo from "@/components/Seo";
+import AppPageHeader from "@/components/AppPageHeader";
 import { cn } from "@/lib/utils";
 
 export default function Messages() {
@@ -143,7 +144,11 @@ export default function Messages() {
         title="Inbox - Connect with PCOS Peers | MyPCOS"
         description="Send private messages to friends in the MyPCOS community and support each other through life with PCOS."
       />
-      <h1 className="type-app-title mb-4">Inbox</h1>
+      <AppPageHeader
+        icon={MessageSquare}
+        title="Inbox"
+        description="Private conversations with your MyPCOS friends."
+      />
 
       {friends.length === 0 ? (
         <div className="rounded-3xl border border-dashed border-border bg-card py-16 text-center">
@@ -184,7 +189,7 @@ export default function Messages() {
           {/* Thread */}
           <div className={cn("rounded-3xl border border-border bg-card", !activeId && "hidden md:flex")}>
             {activeFriend ? (
-              <div className="flex h-[calc(100vh-13rem)] flex-col">
+              <div className="flex h-[calc(100vh-15rem)] flex-col">
                 <div className="flex items-center gap-3 border-b border-border p-4">
                   <button className="md:hidden" onClick={() => setActiveId(null)}>
                     <ArrowLeft className="h-5 w-5" />
@@ -248,7 +253,7 @@ export default function Messages() {
                 </div>
               </div>
             ) : (
-              <div className="flex h-[calc(100vh-13rem)] items-center justify-center text-sm text-muted-foreground">
+              <div className="flex h-[calc(100vh-15rem)] items-center justify-center text-sm text-muted-foreground">
                 Select a conversation
               </div>
             )}

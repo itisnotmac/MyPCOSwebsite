@@ -4,6 +4,7 @@ import OracleChat from "@/components/oracle/OracleChat";
 import VoiceChat from "@/components/oracle/VoiceChat";
 import OraclePreview from "@/components/oracle/OraclePreview";
 import Seo from "@/components/Seo";
+import AppPageHeader from "@/components/AppPageHeader";
 import { useAuth } from "@/lib/AuthContext";
 
 export default function Oracle() {
@@ -33,10 +34,11 @@ export default function Oracle() {
         title="Ask Dr. Tinc Anne — PCOS AI Oracle | MyPCOS"
         description="Chat with Dr. Tinc Anne, an AI expert devoted entirely to PCOS. Ask about symptoms, nutrition, fertility, insulin resistance, supplements, and more — free and always available."
       />
-      <div className="mb-4 flex items-center gap-2">
-        <Sparkles className="h-5 w-5 text-primary" />
-        <h1 className="type-app-title">The PCOS Oracle</h1>
-      </div>
+      <AppPageHeader
+        icon={Sparkles}
+        title="The PCOS Oracle"
+        description="Ask Dr. Tinc Anne anything about PCOS — by text or voice, at any hour."
+      />
       {voiceMode ? (
         <VoiceChat onExit={() => setVoiceMode(false)} />
       ) : (

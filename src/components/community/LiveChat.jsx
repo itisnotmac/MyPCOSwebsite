@@ -90,7 +90,7 @@ export default function LiveChat() {
   };
 
   return (
-    <div className="flex h-[calc(100vh-13rem)] flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+    <div className="flex h-[calc(100vh-15rem)] flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
       <div ref={scrollRef} className="scrollbar-thin flex-1 space-y-4 overflow-y-auto px-4 py-5 sm:px-5">
         {loading ? (
           <div className="flex h-full items-center justify-center">
