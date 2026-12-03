@@ -50,10 +50,6 @@ function Wordmark() {
   );
 }
 
-const publicLinks = [
-  { to: "/", label: "Home", end: true },
-];
-
 const memberLinks = [
   { to: "/oracle", label: "Oracle", icon: Sparkles },
   { to: "/community", label: "Community", icon: Users },
@@ -96,7 +92,8 @@ export default function Layout() {
     navigate("/");
   };
 
-  const links = isAuthenticated ? [...publicLinks, ...memberLinks] : publicLinks;
+  // The logo and wordmark link home, so there is no separate Home item.
+  const links = isAuthenticated ? memberLinks : [];
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
