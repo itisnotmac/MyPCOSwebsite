@@ -4,13 +4,12 @@ import DisclaimerBanner from "@/components/DisclaimerBanner";
 import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
 import Seo from "@/components/Seo";
+import { MASCOT_URL } from "@/lib/constants";
 
 const HERO_IMAGE =
   "https://media.base44.com/images/public/6ac9b5b9a688a88ef9e625e2/4927df820dbb30b5af8ff525a7c833c6_875534177_1796016857220423.jpg";
 const COMMUNITY_IMAGE =
   "https://media.base44.com/images/public/6ac9b5b9a688a88ef9e625e2/546c8e403a7c75301b5a69846a9ee084_162915549_1796017229580330.jpg";
-const ORACLE_IMAGE =
-  "https://media.base44.com/images/public/6ac9b5b9a688a88ef9e625e2/14e977832fbf1dd0a3dee5055a6c9138_Screenshot_20261202-125025.png";
 
 const OFFERINGS = [
   {
@@ -123,12 +122,12 @@ export default function About() {
                 guidance pairs good information with real medical care.
               </p>
             </div>
-            <div className="relative min-h-[260px]">
+            <div className="relative min-h-[280px] bg-secondary">
               <Image
-                src={ORACLE_IMAGE}
-                alt="A conversation with Dr. Tinc Anne"
-                fittingType="fill"
-                className="absolute inset-0 h-full w-full object-cover"
+                src={MASCOT_URL}
+                alt="Dr. Tinc Anne, the MyPCOS PCOS Oracle"
+                fittingType="fit"
+                className="absolute inset-0 h-full w-full object-contain p-6"
               />
             </div>
           </div>
