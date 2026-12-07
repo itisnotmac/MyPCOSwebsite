@@ -10,6 +10,9 @@
     },
     "author_avatar_url": {
       "type": "string"
+    },
+    "author_id": {
+      "type": "string"
     }
   },
   "required": [

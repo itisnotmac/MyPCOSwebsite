@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { Send, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { base44 } from "@/api/base44Client";
+import { useAuth } from "@/lib/AuthContext";
 import UserAvatar from "@/components/UserAvatar";
 import ReportButton from "@/components/ReportButton";
 import { cn } from "@/lib/utils";
@@ -19,6 +21,7 @@ function timeAgo(date) {
 }
 
 export default function LiveChat() {
+  const { user } = useAuth();
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(true);
@@ -104,10 +107,25 @@ export default function LiveChat() {
         ) : (
           messages.map((m) => (
             <div key={m.id} className="group flex items-start gap-3">
-              <UserAvatar name={m.author_name} src={m.author_avatar_url} className="h-9 w-9" />
+              {m.author_id ? (
+                <Link to={`/member/${m.author_id}`} className="shrink-0">
+                  <UserAvatar name={m.author_name} src={m.author_avatar_url} className="h-9 w-9" />
+                </Link>
+              ) : (
+                <UserAvatar name={m.author_name} src={m.author_avatar_url} className="h-9 w-9" />
+              )}
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-semibold text-foreground">{m.author_name}</span>
+                  {m.author_id ? (
+                    <Link
+                      to={`/member/${m.author_id}`}
+                      className="text-sm font-semibold text-foreground hover:text-primary"
+                    >
+                      {m.author_name}
+                    </Link>
+                  ) : (
+                    <span className="text-sm font-semibold text-foreground">{m.author_name}</span>
+                  )}
                   <span className="text-xs text-muted-foreground">{timeAgo(m.created_date)}</span>
                   <ReportButton
                     entityType="community_message"

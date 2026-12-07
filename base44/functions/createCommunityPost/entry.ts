@@ -60,7 +60,7 @@ export default async function(req) {
       if (!content) return Response.json({ error: 'Content is required' }, { status: 400 });
       if (content.length > 2000) return Response.json({ error: 'Message is too long' }, { status: 400 });
       const created = await sr.entities.CommunityMessage.create({
-        content, author_name: authorName, author_avatar_url: authorAvatar
+        content, author_name: authorName, author_avatar_url: authorAvatar, author_id: user.id
       });
       return Response.json(created);
     }

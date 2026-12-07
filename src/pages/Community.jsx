@@ -1,10 +1,11 @@
-import { Users, MessageSquare, Shield } from "lucide-react";
+import { Users, MessageSquare, Shield, UserPlus } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { useAuth } from "@/lib/AuthContext";
 import Seo from "@/components/Seo";
 import AppPageHeader from "@/components/AppPageHeader";
 import LiveChat from "@/components/community/LiveChat";
 import QAList from "@/components/community/QAList";
+import MembersList from "@/components/community/MembersList";
 import ModerationPanel from "@/components/community/ModerationPanel";
 
 export default function Community() {
@@ -24,12 +25,21 @@ export default function Community() {
       />
 
       <Tabs defaultValue="chat">
-        <TabsList className={isAdmin ? "grid w-full max-w-lg grid-cols-3" : "grid w-full max-w-md grid-cols-2"}>
+        <TabsList
+          className={
+            isAdmin
+              ? "grid w-full max-w-xl grid-cols-4"
+              : "grid w-full max-w-lg grid-cols-3"
+          }
+        >
           <TabsTrigger value="chat">
             <MessageSquare className="mr-1.5 h-4 w-4" /> Live chat
           </TabsTrigger>
           <TabsTrigger value="qa">
             <Users className="mr-1.5 h-4 w-4" /> Questions
+          </TabsTrigger>
+          <TabsTrigger value="members">
+            <UserPlus className="mr-1.5 h-4 w-4" /> Members
           </TabsTrigger>
           {isAdmin && (
             <TabsTrigger value="mod">
@@ -44,6 +54,10 @@ export default function Community() {
 
         <TabsContent value="qa" className="mt-5">
           <QAList />
+        </TabsContent>
+
+        <TabsContent value="members" className="mt-5">
+          <MembersList />
         </TabsContent>
 
         {isAdmin && (
