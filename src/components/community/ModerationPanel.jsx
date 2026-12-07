@@ -3,6 +3,7 @@ import { Shield, Loader2, Trash2, Check, Flag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { base44 } from "@/api/base44Client";
+import { parseDate } from "@/lib/dates";
 import { useToast } from "@/components/ui/use-toast";
 
 const ENTITY_LABEL = {
@@ -115,7 +116,7 @@ export default function ModerationPanel() {
                   <Flag className="h-3 w-3" /> {r.reason}
                 </span>
                 <span>·</span>
-                <span>{new Date(r.created_date).toLocaleString()}</span>
+                <span>{parseDate(r.created_date).toLocaleString()}</span>
               </div>
               <div className="mt-3 rounded-xl bg-secondary/50 p-3 text-sm">
                 {r.content ? (

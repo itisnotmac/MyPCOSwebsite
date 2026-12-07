@@ -11,6 +11,7 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { parseDate } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 
 const ICONS = {
@@ -113,7 +114,7 @@ export default function NotificationBell() {
                     <div className="min-w-0">
                       <p className="text-foreground">{n.content}</p>
                       <p className="text-xs text-muted-foreground">
-                        {new Date(n.created_date).toLocaleString()}
+                        {parseDate(n.created_date).toLocaleString()}
                       </p>
                     </div>
                   </li>

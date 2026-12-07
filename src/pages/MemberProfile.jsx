@@ -4,6 +4,7 @@ import { Loader2, MapPin, MessageCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { parseDate } from "@/lib/dates";
 import UserAvatar from "@/components/UserAvatar";
 import FriendActions from "@/components/FriendActions";
 import DisclaimerBanner from "@/components/DisclaimerBanner";
@@ -117,7 +118,7 @@ export default function MemberProfile() {
                 >
                   <p className="font-medium">{q.title}</p>
                   <p className="mt-0.5 text-xs text-muted-foreground">
-                    {new Date(q.created_date).toLocaleDateString()}
+                    {parseDate(q.created_date).toLocaleDateString()}
                   </p>
                 </Link>
               ))

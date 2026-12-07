@@ -18,10 +18,11 @@ import { base44 } from "@/api/base44Client";
 import { PCOS_TOPICS } from "@/lib/constants";
 import UserAvatar from "@/components/UserAvatar";
 import { useToast } from "@/components/ui/use-toast";
+import { parseDate } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 
 function timeAgo(date) {
-  const diff = Date.now() - new Date(date).getTime();
+  const diff = Date.now() - parseDate(date).getTime();
   const m = Math.floor(diff / 60000);
   if (m < 1) return "just now";
   if (m < 60) return `${m}m ago`;

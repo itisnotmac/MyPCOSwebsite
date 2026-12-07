@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, Loader2, Sparkles, User } from "lucide-react";
 import { format } from "date-fns";
 import { base44 } from "@/api/base44Client";
+import { parseDate } from "@/lib/dates";
 import Seo from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -102,7 +103,7 @@ export default function OracleHistory() {
                   <p className="mb-1 text-xs font-medium text-muted-foreground">
                     {msg.role === "assistant" ? "Dr. Tinc Anne" : "You"}
                     {msg.created_date && (
-                      <span> · {format(new Date(msg.created_date), "MMM d, h:mm a")}</span>
+                      <span> · {format(parseDate(msg.created_date), "MMM d, h:mm a")}</span>
                     )}
                   </p>
                   <p className="whitespace-pre-wrap text-sm leading-relaxed">{msg.content}</p>

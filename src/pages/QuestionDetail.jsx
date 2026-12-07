@@ -11,6 +11,7 @@ import ReportButton from "@/components/ReportButton";
 import DisclaimerBanner from "@/components/DisclaimerBanner";
 import Seo from "@/components/Seo";
 import { useToast } from "@/components/ui/use-toast";
+import { parseDate } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 
 export default function QuestionDetail() {
@@ -138,7 +139,7 @@ export default function QuestionDetail() {
                 {question.author_name}
               </Link>
               <p className="text-xs text-muted-foreground">
-                {new Date(question.created_date).toLocaleString()}
+                {parseDate(question.created_date).toLocaleString()}
               </p>
             </div>
           </div>
@@ -184,7 +185,7 @@ export default function QuestionDetail() {
                         {a.author_name}
                       </Link>
                       <p className="text-xs text-muted-foreground">
-                        {new Date(a.created_date).toLocaleString()}
+                        {parseDate(a.created_date).toLocaleString()}
                       </p>
                     </div>
                   </div>

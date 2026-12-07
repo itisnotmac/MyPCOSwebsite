@@ -8,6 +8,7 @@ import { useAuth } from "@/lib/AuthContext";
 import UserAvatar from "@/components/UserAvatar";
 import Seo from "@/components/Seo";
 import AppPageHeader from "@/components/AppPageHeader";
+import { parseDate } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 
 export default function Messages() {
@@ -65,7 +66,7 @@ export default function Messages() {
       const sentItems = sent.items || sent || [];
       const receivedItems = received.items || received || [];
       const merged = [...sentItems, ...receivedItems].sort(
-        (a, b) => new Date(a.created_date) - new Date(b.created_date)
+        (a, b) => parseDate(a.created_date) - parseDate(b.created_date)
       );
       setThread(merged);
       // mark received as read
@@ -242,7 +243,7 @@ export default function Messages() {
                           >
                             <p className="whitespace-pre-wrap">{m.content}</p>
                             <p className={cn("mt-1 text-[10px]", mine ? "text-primary-foreground/70" : "text-muted-foreground")}>
-                              {new Date(m.created_date).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                              {parseDate(m.created_date).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                             </p>
                           </div>
                         </div>
