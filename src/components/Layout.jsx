@@ -9,6 +9,9 @@ import {
   HelpCircle,
   Mail,
   LogOut,
+  FileText,
+  ShieldCheck,
+  Flag,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -208,6 +211,9 @@ export default function Layout() {
             <Link to="/faq" className="hover:text-white"><HelpCircle className="mr-1 inline h-3.5 w-3.5" />FAQ</Link>
             <Link to="/about" className="hover:text-white"><Info className="mr-1 inline h-3.5 w-3.5" />About</Link>
             <Link to="/contact" className="hover:text-white"><Mail className="mr-1 inline h-3.5 w-3.5" />Contact</Link>
+            <Link to="/terms" className="hover:text-white"><FileText className="mr-1 inline h-3.5 w-3.5" />Terms</Link>
+            <Link to="/privacy" className="hover:text-white"><ShieldCheck className="mr-1 inline h-3.5 w-3.5" />Privacy Policy</Link>
+            <Link to="/report" className="hover:text-white"><Flag className="mr-1 inline h-3.5 w-3.5" />Report</Link>
             {isAuthenticated && (
               <button
                 onClick={() => window.dispatchEvent(new CustomEvent("replay-onboarding"))}
