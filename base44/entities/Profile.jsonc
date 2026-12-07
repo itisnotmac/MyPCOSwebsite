@@ -47,9 +47,22 @@
     "display_name"
   ],
   "rls": {
-    "read": {},
     "create": {
       "data.user_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
     },
     "update": {
       "$or": [
