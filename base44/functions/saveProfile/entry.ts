@@ -54,7 +54,18 @@ export default async function(req) {
     };
 
     if (profileId) {
-      const updated = await sr.entities.Profile.update(profileId, payload);
+      // Only ever update a profile the caller owns: the record is looked up by
+      // id AND user_id, so a client-supplied id belonging to someone else
+      // cannot be used to overwrite their profile.
+      const ownedResult = await sr.entities.Profile.filter(
+        { id: profileId, user_id: user.id },
+        { limit: 1 }
+      );
+      const owned = ownedResult?.items || (Array.isArray(ownedResult) ? ownedResult : []);
+      if (owned.length === 0) {
+        return Response.json({ error: 'Profile not found' }, { status: 404 });
+      }
+      const updated = await sr.entities.Profile.update(owned[0].id, payload);
       return Response.json(updated);
     }
 
