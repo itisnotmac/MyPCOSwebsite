@@ -46,7 +46,7 @@ export default function Faq() {
       <PageHero
         eyebrow="Questions"
         title="Frequently asked questions"
-        description="Everything you might want to know about PCOS and the PCOS Oracle."
+        description="Find out everything you want to know about PCOS from the PCOS Oracle."
         image={HERO_IMAGE}
       />
 
