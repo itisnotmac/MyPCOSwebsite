@@ -55,8 +55,8 @@ export const LANDING_SLIDES = [
   },
 ];
 
+// The logo and wordmark link home, so there is no separate Home item.
 export const LANDING_LINKS = [
-  { to: "/", label: "Home", end: true },
   { to: "/oracle", label: "Oracle" },
   { to: "/community", label: "Community" },
   { to: "/messages", label: "Inbox" },
