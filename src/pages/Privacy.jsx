@@ -31,6 +31,10 @@ const SECTIONS = [
     title: "Keeping it safe",
     body: "We use trusted service providers to run the app and store data securely, and we limit access to what each provider needs. No online service can promise perfect security, so choose a strong, unique password.",
   },
+  {
+    title: "Cookies and browser storage",
+    body: "We use a small amount of browser storage to keep you signed in and to remember your settings between visits. These are needed for the app to work, so they cannot be switched off while you are signed in. We do not use cookies to build advertising profiles or sell your browsing data. Clearing your browser's cookies and site data will sign you out and reset your saved preferences.",
+  },
 ];
 
 export default function Privacy() {
