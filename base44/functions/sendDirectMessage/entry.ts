@@ -27,7 +27,12 @@ export default async function(req) {
     const found = (res.items || res || []).length > 0;
     if (!found) return Response.json({ error: 'You can only send messages to friends' }, { status: 403 });
 
-    const dm = await sr.entities.DirectMessage.create({ to_user_id: toUserId, content, read: false });
+    const dm = await sr.entities.DirectMessage.create({
+      from_user_id: user.id,
+      to_user_id: toUserId,
+      content,
+      read: false
+    });
     await sr.entities.Notification.create({
       to_user_id: toUserId,
       type: 'new_dm',

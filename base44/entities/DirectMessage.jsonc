@@ -2,6 +2,9 @@
   "name": "DirectMessage",
   "type": "object",
   "properties": {
+    "from_user_id": {
+      "type": "string"
+    },
     "to_user_id": {
       "type": "string"
     },
@@ -21,10 +24,15 @@
     "read": {
       "$or": [
         {
-          "created_by_id": "{{user.id}}"
+          "data.to_user_id": "{{user.id}}"
         },
         {
-          "data.to_user_id": "{{user.id}}"
+          "data.from_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
         }
       ]
     },
@@ -36,10 +44,10 @@
     "update": {
       "$or": [
         {
-          "created_by_id": "{{user.id}}"
+          "data.to_user_id": "{{user.id}}"
         },
         {
-          "data.to_user_id": "{{user.id}}"
+          "data.from_user_id": "{{user.id}}"
         },
         {
           "user_condition": {
@@ -51,10 +59,10 @@
     "delete": {
       "$or": [
         {
-          "created_by_id": "{{user.id}}"
+          "data.to_user_id": "{{user.id}}"
         },
         {
-          "data.to_user_id": "{{user.id}}"
+          "data.from_user_id": "{{user.id}}"
         },
         {
           "user_condition": {

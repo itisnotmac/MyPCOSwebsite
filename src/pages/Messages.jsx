@@ -53,11 +53,17 @@ export default function Messages() {
     setThreadLoading(true);
     try {
       const [sent, received] = await Promise.all([
-        base44.entities.DirectMessage.filter({ to_user_id: friendId }, { sort: "created_date", limit: 200 }),
-        base44.entities.DirectMessage.filter({ to_user_id: user.id }, { sort: "created_date", limit: 200 }),
+        base44.entities.DirectMessage.filter(
+          { from_user_id: user.id, to_user_id: friendId },
+          { sort: "created_date", limit: 200 }
+        ),
+        base44.entities.DirectMessage.filter(
+          { from_user_id: friendId, to_user_id: user.id },
+          { sort: "created_date", limit: 200 }
+        ),
       ]);
       const sentItems = sent.items || sent || [];
-      const receivedItems = (received.items || received || []).filter((m) => m.created_by_id === friendId);
+      const receivedItems = received.items || received || [];
       const merged = [...sentItems, ...receivedItems].sort(
         (a, b) => new Date(a.created_date) - new Date(b.created_date)
       );
@@ -88,8 +94,8 @@ export default function Messages() {
       if (!activeId) return;
       const d = event.data;
       const involves =
-        d && ((d.to_user_id === user.id && d.created_by_id === activeId) ||
-              (d.to_user_id === activeId && d.created_by_id === user.id));
+        d && ((d.to_user_id === user.id && d.from_user_id === activeId) ||
+              (d.to_user_id === activeId && d.from_user_id === user.id));
       if (!involves) return;
       if (event.type === "create") {
         setThread((prev) => (prev.some((m) => m.id === d.id) ? prev : [...prev, d]));
@@ -115,7 +121,16 @@ export default function Messages() {
     try {
       const res = await base44.functions.invoke("sendDirectMessage", { to_user_id: activeId, content: text });
       if (res?.data?.error) throw new Error(res.data.error);
-      setThread((prev) => [...prev, { id: res?.data?.id || "tmp" + Date.now(), to_user_id: activeId, content: text, created_by_id: user.id, created_date: new Date().toISOString() }]);
+      setThread((prev) => [
+        ...prev,
+        {
+          id: res?.data?.id || "tmp" + Date.now(),
+          from_user_id: user.id,
+          to_user_id: activeId,
+          content: text,
+          created_date: new Date().toISOString(),
+        },
+      ]);
     } catch (e) {
       setInput(text);
     } finally {
@@ -214,7 +229,7 @@ export default function Messages() {
                     </div>
                   ) : (
                     thread.map((m) => {
-                      const mine = m.created_by_id === user.id;
+                      const mine = m.from_user_id === user.id;
                       return (
                         <div key={m.id} className={cn("flex", mine ? "justify-end" : "justify-start")}>
                           <div
