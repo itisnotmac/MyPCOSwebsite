@@ -98,8 +98,8 @@ export default function FriendActions({ targetUserId, targetName, className }) {
 
   return (
     <div className={cn("flex flex-wrap items-center gap-2", className)}>
-      {/* Follow toggle */}
-      {accepted ? null : myFollow ? (
+      {/* Follow toggle — stays available even after you become friends */}
+      {myFollow ? (
         <Button variant="secondary" size="sm" onClick={unfollow}>
           <UserCheck className="mr-1.5 h-4 w-4" /> Following
         </Button>
